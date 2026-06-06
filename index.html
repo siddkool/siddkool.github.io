@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddharth Kulkarni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0c;
+    --bg-2: #16100d;
+    --fg: #f0efec;
+    --muted: #8d8d86;
+    --faint: #57574f;
+    --line: #262522;
+    --accent: #c9744a;
+    --card: #141312;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+  /* ---------- Mouse-following orange light ---------- */
+  .cursor-glow {
+    position: fixed; top: 0; left: 0; width: 420px; height: 420px;
+    margin: -210px 0 0 -210px; border-radius: 50%; pointer-events: none; z-index: 0;
+    background: radial-gradient(circle, rgba(201,116,74,0.16), rgba(201,116,74,0.05) 40%, transparent 70%);
+    filter: blur(8px); opacity: 0; transition: opacity .4s ease;
+    will-change: transform;
+  }
+
+  /* ---------- Reveal-on-scroll ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; justify-content: flex-end; align-items: center;
+    padding: 20px 28px;
+    background: rgba(13,13,12,0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+    transform: translateY(-100%); animation: slideDown .7s .1s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes slideDown { to { transform: translateY(0); } }
+  nav .nav-links { display: flex; gap: 24px; }
+  nav a { color: var(--muted); text-decoration: none; transition: color .2s; font-weight: 500; position: relative; }
+  nav a::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 0; height: 1px; background: var(--accent); transition: width .3s ease; }
+  nav a:hover { color: var(--fg); }
+  nav a:hover::after { width: 100%; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 150px 0 80px; display: flex; gap: 52px; align-items: center; flex-wrap: wrap; }
+  .hero-photo {
+    width: 200px; height: 250px; object-fit: cover; border-radius: 4px;
+    filter: grayscale(100%) contrast(1.05); border: 1px solid var(--line);
+    transition: filter .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); flex-shrink: 0;
+    opacity: 0; animation: photoIn 1s .2s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes photoIn { from { opacity: 0; transform: scale(.94) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .hero-photo:hover { filter: grayscale(0%); transform: translateY(-4px); }
+  .hero-text { flex: 1; min-width: 280px; }
+  .hero h1 { font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; letter-spacing: -0.02em; }
+  .hero h1 .word { display: inline-block; opacity: 0; transform: translateY(40px) rotate(2deg); animation: wordUp .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero h1 .word:nth-child(1) { animation-delay: .25s; }
+  .hero h1 .word:nth-child(2) { animation-delay: .38s; }
+  @keyframes wordUp { to { opacity: 1; transform: translateY(0) rotate(0); } }
+
+  .location { margin-top: 14px; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; opacity: 0; animation: fadeUp .8s .55s ease forwards; }
+  .bio { margin-top: 22px; max-width: 520px; font-size: 0.98rem; line-height: 1.75; color: #c2c2bc; opacity: 0; animation: fadeUp .8s .68s ease forwards; }
+  .links { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; opacity: 0; animation: fadeUp .8s .8s ease forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .links a { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); text-decoration: none; border: 1px solid var(--line); padding: 11px 22px; border-radius: 4px; font-weight: 500; transition: all .25s ease; position: relative; overflow: hidden; }
+  .links a span { position: relative; z-index: 1; }
+  .links a::before { content: ""; position: absolute; inset: 0; background: var(--fg); transform: translateY(101%); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  .links a:hover { color: var(--bg); border-color: var(--fg); }
+  .links a:hover::before { transform: translateY(0); }
+
+  /* ---------- Section headers ---------- */
+  section { padding: 70px 0; }
+  .sec-head { display: flex; align-items: center; gap: 18px; margin-bottom: 44px; }
+  .sec-head h2 { font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.01em; white-space: nowrap; }
+  .sec-head .rule { flex: 1; height: 1px; background: var(--line); transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .sec-head.in .rule { transform: scaleX(1); }
+
+  /* ---------- Timeline (vertical line + dots) ---------- */
+  .timeline { position: relative; padding-left: 34px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px;
+    width: 2px; background: linear-gradient(var(--accent), var(--line));
+  }
+  .event { position: relative; padding: 0 0 38px; transition: transform .35s ease; }
+  .event:last-child { padding-bottom: 0; }
+  .event::before {
+    content: ""; position: absolute; left: -34px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+    box-shadow: 0 0 0 0 rgba(201,116,74,0.4); transition: box-shadow .4s ease, background .3s ease;
+  }
+  .event:hover { transform: translateX(4px); }
+  .event:hover::before { background: var(--accent); box-shadow: 0 0 0 6px rgba(201,116,74,0.12); }
+  .event .date { font-size: 0.74rem; letter-spacing: 0.04em; color: var(--accent); font-weight: 600; }
+  .event h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.3rem; line-height: 1.2; margin-top: 4px; }
+  .event .org { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .event p { font-size: 0.92rem; line-height: 1.7; color: #aeaea8; margin-top: 10px; max-width: 640px; }
+
+  /* ---------- Projects (cards) ---------- */
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .proj {
+    display: block; text-decoration: none; color: var(--fg);
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 28px 26px; position: relative; overflow: hidden;
+    transition: border-color .35s ease, transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+  }
+  .proj::after { content: ""; position: absolute; top: 0; left: -60%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.05), transparent); transform: skewX(-18deg); transition: left .6s ease; }
+  .proj:hover::after { left: 130%; }
+  .proj:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 18px 40px -20px rgba(0,0,0,0.8); }
+  .proj .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .proj .num { font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--accent); font-weight: 500; transition: transform .35s ease; }
+  .proj:hover .num { transform: scale(1.15); }
+  .proj .date { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); font-weight: 500; }
+  .proj h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.55rem; line-height: 1.1; margin: 16px 0 12px; }
+  .proj p { font-size: 0.9rem; line-height: 1.65; color: #aeaea8; }
+  .proj .arrow { margin-top: 18px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; opacity: 0.7; transition: opacity .3s, gap .3s; }
+  .proj:hover .arrow { opacity: 1; gap: 12px; }
+
+  /* staggered reveal */
+  .stagger > * { opacity: 0; transform: translateY(22px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
+  .stagger.in > * { opacity: 1; transform: translateY(0); }
+  .stagger.in > *:nth-child(1) { transition-delay: .04s; }
+  .stagger.in > *:nth-child(2) { transition-delay: .10s; }
+  .stagger.in > *:nth-child(3) { transition-delay: .16s; }
+  .stagger.in > *:nth-child(4) { transition-delay: .22s; }
+  .stagger.in > *:nth-child(5) { transition-delay: .28s; }
+  .stagger.in > *:nth-child(6) { transition-delay: .34s; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 56px 0; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; }
+  footer .big { font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.8rem; margin-bottom: 8px; }
+  footer .foot-links { display: flex; gap: 18px; }
+  footer a { color: var(--muted); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color .2s; font-weight: 500; }
+  footer a:hover { color: var(--fg); }
+  footer .copy { font-size: 0.68rem; color: var(--faint); letter-spacing: 0.08em; }
+
+  @media (max-width: 720px) { .projects { grid-template-columns: 1fr; } nav .nav-links { gap: 18px; } }
+  @media (max-width: 560px) { .hero { gap: 32px; } nav .nav-links a:first-child { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .stagger > * { opacity: 1 !important; transform: none !important; }
+    .sec-head .rule { transform: scaleX(1) !important; }
+    .cursor-glow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="mailto:sid.koolkarni@gmail.com">Contact</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ========== HERO ========== -->
+  <div class="hero">
+    <!-- CHANGE PHOTO: replace profile.jpg with your image filename -->
+    <img class="hero-photo" src="profile.jpg" alt="Siddharth Kulkarni">
+    <div class="hero-text">
+      <!-- CHANGE NAME (keep each word wrapped in a span) -->
+      <h1><span class="word">Siddharth</span> <span class="word">Kulkarni</span></h1>
+      <!-- CHANGE LOCATION -->
+      <div class="location">Allen, Texas</div>
+      <!-- CHANGE BIO -->
+      <p class="bio">
+        I build software at the intersection of health, education, and machine learning,
+        driven by a simple idea: technology should help people. From nicotine-cessation
+        platforms to music-psychology neural networks, I turn research into tools that reach real users.
+      </p>
+      <div class="links">
+        <!-- CHANGE LINKEDIN URL -->
+        <a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+        <a href="mailto:sid.koolkarni@gmail.com"><span>sid.koolkarni@gmail.com</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== EXPERIENCE ========== -->
+  <section id="experience">
+    <div class="sec-head reveal">
+      <h2>Experience</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="timeline stagger">
+
+      <!-- ===== EXPERIENCE ITEM: copy this whole block to add another ===== -->
+      <div class="event">
+        <div class="date">2024 — Present</div>
+        <h3>Co-Founder</h3>
+        <div class="org">Lyfeline</div>
+        <p>Built a teen vaping education and cessation platform adopted by school districts, including a from-scratch ML pipeline for personalized quit plans.</p>
+      </div>
+      <!-- ===== end item ===== -->
+
+      <div class="event">
+        <div class="date">2024 — Present</div>
+        <h3>Research Intern</h3>
+        <div class="org">UCI GATI BEAM</div>
+        <p>Studying the neurological effects of nicotine, informing the design of neurologically-grounded cessation models.</p>
+      </div>
+
+      <div class="event">
+        <div class="date">2023 — Present</div>
+        <h3>Founder &amp; Developer</h3>
+        <div class="org">KoolPath LLC</div>
+        <p>Developed custom software for nonprofits and small businesses.</p>
+      </div>
+
+      <div class="event">
+        <div class="date">2023 — Present</div>
+        <h3>Concert Master</h3>
+        <div class="org">Allen High School Orchestra</div>
+        <p>Lead the school orchestra as principal violinist and section leader, alongside Western classical piano study.</p>
+      </div>
+
+      <div class="event">
+        <div class="date">2022 — Present</div>
+        <h3>Vocal Instructor &amp; Performer</h3>
+        <div class="org">Indian Classical Music</div>
+        <p>Teach a large student community in Indian classical vocal music, perform alongside nationally recognized artists, and compete professionally.</p>
+      </div>
+
+      <div class="event">
+        <div class="date">Ongoing</div>
+        <h3>Legendary Grandmaster</h3>
+        <div class="org">Codeforces</div>
+        <p>Ranked in the top 0.0058% of competitive programmers globally.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects">
+    <div class="sec-head reveal">
+      <h2>Selected Projects</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="projects stagger">
+
+      <!-- ===== PROJECT ITEM: copy this whole block to add another. Update num, link, date, title, text. ===== -->
+      <a href="#" class="proj">
+        <div class="top">
+          <span class="num">01</span>
+          <span class="date">March 2025</span>
+        </div>
+        <h3>NeurQuit</h3>
+        <p>An open-source, neurologically-informed ML model for nicotine cessation, grounded in published neuroscience research.</p>
+        <span class="arrow">View project &rarr;</span>
+      </a>
+      <!-- ===== end item ===== -->
+
+      <a href="#" class="proj">
+        <div class="top">
+          <span class="num">02</span>
+          <span class="date">January 2025</span>
+        </div>
+        <h3>MusicMind</h3>
+        <p>A music-psychology neural network web app built on an OSF-published literature review, trained on real survey data.</p>
+        <span class="arrow">View project &rarr;</span>
+      </a>
+
+      <a href="#" class="proj">
+        <div class="top">
+          <span class="num">03</span>
+          <span class="date">June 2024</span>
+        </div>
+        <h3>Lyfeline</h3>
+        <p>Teen vaping cessation platform with personalized, interest-matched dopamine alternatives and school-district adoption.</p>
+        <span class="arrow">View project &rarr;</span>
+      </a>
+
+      <a href="#" class="proj">
+        <div class="top">
+          <span class="num">04</span>
+          <span class="date">February 2024</span>
+        </div>
+        <h3>Cessation Engine</h3>
+        <p>Python, scikit-learn, FastAPI, and PostgreSQL pipeline generating personalized quit plans from each teen's profile.</p>
+        <span class="arrow">View project &rarr;</span>
+      </a>
+
+      <a href="#" class="proj">
+        <div class="top">
+          <span class="num">05</span>
+          <span class="date">2023</span>
+        </div>
+        <h3>KoolPath Tools</h3>
+        <p>Custom web software built for nonprofits and small businesses under my company KoolPath LLC.</p>
+        <span class="arrow">View project &rarr;</span>
+      </a>
+
+      <a href="#" class="proj">
+        <div class="top">
+          <span class="num">06</span>
+          <span class="date">Ongoing</span>
+        </div>
+        <h3>Competitive Programming</h3>
+        <p>A long-running body of algorithmic problem-solving work that earned Legendary Grandmaster status on Codeforces.</p>
+        <span class="arrow">View project &rarr;</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="reveal">
+    <div>
+      <div class="big">Let's connect</div>
+      <a href="mailto:sid.koolkarni@gmail.com">sid.koolkarni@gmail.com</a>
+    </div>
+    <div class="foot-links">
+      <!-- CHANGE LINKEDIN URL -->
+      <a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:sid.koolkarni@gmail.com">Email</a>
+    </div>
+    <div class="copy">&copy; Siddharth Kulkarni 2026</div>
+  </footer>
+
+</div>
+
+<script>
+  // ----- mouse-following orange glow (smoothed) -----
+  const glow = document.getElementById('cursorGlow');
+  let tx = window.innerWidth / 2, ty = window.innerHeight / 2;
+  let gx = tx, gy = ty, shown = false;
+
+  window.addEventListener('mousemove', (e) => {
+    tx = e.clientX; ty = e.clientY;
+    if (!shown) { glow.style.opacity = '1'; shown = true; }
+  });
+  window.addEventListener('mouseleave', () => { glow.style.opacity = '0'; shown = false; });
+
+  (function animate() {
+    gx += (tx - gx) * 0.12;   // easing factor = trailing smoothness
+    gy += (ty - gy) * 0.12;
+    glow.style.transform = `translate(${gx}px, ${gy}px)`;
+    requestAnimationFrame(animate);
+  })();
+
+  // ----- reveal on scroll -----
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .stagger').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
